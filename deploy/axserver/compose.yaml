@@ -1,0 +1,36 @@
+name: ax-stirling-pdf
+
+services:
+  stirling-pdf:
+    image: docker.stirlingpdf.com/stirlingtools/stirling-pdf:3.6.2
+    container_name: ax-stirling-pdf
+    restart: unless-stopped
+    init: true
+    mem_limit: 4g
+    ports:
+      - "127.0.0.1:8092:8080"
+    environment:
+      TZ: Asia/Kolkata
+      SYSTEM_ROOTURIPATH: /pdf
+      SYSTEM_FRONTENDURL: http://192.168.0.82/pdf
+      SECURITY_ENABLELOGIN: "true"
+    volumes:
+      - configs:/configs
+      - logs:/logs
+      - custom-files:/customFiles
+      - pipeline:/pipeline
+      - storage:/storage
+      - tessdata:/usr/share/tessdata
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  configs:
+  logs:
+  custom-files:
+  pipeline:
+  storage:
+  tessdata:
